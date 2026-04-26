@@ -2,7 +2,15 @@
   "name": "saas-productivity-platform",
   "version": "1.0.0",
   "scripts": {
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "npm run dev --prefix backend",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
     "vercel-build": "cd frontend && npm install && npm run build"
   },
-  "engines": { "node": ">=18.x" }
+  "engines": {
+    "node": ">=18.x"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }
